@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine? ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <img class="spiderman" src="https://i.imgur.com/6X4JQwG.png" alt="Spiderman">
+
+    <h1>Hi Aditya ❤️</h1>
+    <p>Will you be my Valentine? 🕷️💘</p>
+
+    <div class="buttons">
+      <button id="yesBtn">YES ❤️</button>
+      <button id="noBtn">NO 🙈</button>
+    </div>
+
+    <div class="footer">Choose wisely 😌</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #b30000, #ff1a1a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 40px 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 350px;
+}
+
+.spiderman {
+  width: 150px;
+  margin-bottom: 15px;
+  animation: swing 3s ease-in-out infinite;
+}
+
+@keyframes swing {
+  0% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+  100% { transform: rotate(-5deg); }
+}
+
+h1 {
+  margin-bottom: 10px;
+}
+
+p {
+  margin-bottom: 20px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+button {
+  padding: 12px 22px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#yesBtn {
+  background: #ff4d4d;
+  color: white;
+}
+
+#yesBtn:hover {
+  background: #ff1a1a;
+  transform: scale(1.1);
+}
+
+#noBtn {
+  background: white;
+  color: #b30000;
+  position: relative;
+}
+
+.footer {
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+yesBtn.addEventListener("click", () => {
+  // Heart confetti
+  for (let i = 0; i < 80; i++) {
+    const heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "-10px";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.style.animation = "fall 3s linear forwards";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 3000);
+  }
+
+  // GIF
+  const gif = document.createElement("img");
+  gif.src = "https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif";
+  gif.style.position = "fixed";
+  gif.style.bottom = "20px";
+  gif.style.left = "50%";
+  gif.style.transform = "translateX(-50%)";
+  gif.style.width = "180px";
+  document.body.appendChild(gif);
+
+  setTimeout(() => {
+    alert("YAYYY ADITYA ❤️🕷️ You are my Valentine!");
+  }, 600);
+});
+
+// animation for hearts
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}`;
+document.head.appendChild(style);
